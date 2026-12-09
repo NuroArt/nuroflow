@@ -132,6 +132,10 @@ jobs:
           context: backend
           load: true
           tags: nuroflow-backend:ci
+          # Weekly rescan: pull fresh base images and skip the layer cache, otherwise a
+          # cached apt/apk layer keeps shipping OS packages with already-fixed CVEs.
+          pull: true
+          no-cache: ${{ github.event_name == 'schedule' }}
           cache-from: type=gha,scope=backend
           cache-to: type=gha,mode=max,scope=backend
       - name: Build web
@@ -140,6 +144,10 @@ jobs:
           context: frontend
           load: true
           tags: nuroflow-web:ci
+          # Weekly rescan: pull fresh base images and skip the layer cache, otherwise a
+          # cached apt/apk layer keeps shipping OS packages with already-fixed CVEs.
+          pull: true
+          no-cache: ${{ github.event_name == 'schedule' }}
           cache-from: type=gha,scope=web
           cache-to: type=gha,mode=max,scope=web
       - name: CVE scan backend (fail on fixable HIGH/CRITICAL)
