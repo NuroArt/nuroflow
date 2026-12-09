@@ -1,0 +1,16 @@
+# Accepted image vulnerabilities. Every entry MUST carry a reason and an `exp:` date:
+# after that date Trivy reports it again and CI fails, so nothing is ignored forever.
+# Used by deploy/scan-image.sh.
+
+# --- nginx 1.30.6 in nginxinc/nginx-unprivileged:1.30-alpine (web image) -------------
+# Fixed in nginx 1.30.7, but no nginx-unprivileged 1.30.7 image was published yet
+# (checked 2026-12-09). nginx comes from nginx.org's repo, so `apk upgrade` can't patch it.
+# None is reachable in our config (frontend/nginx.conf): nginx listens on plain
+# HTTP/1.1 :8080 bound to 127.0.0.1 behind Caddy, with no mail proxy, no TLS, no HTTP/2,
+# no HTTP/3, and no `resolver` directive. Remove these lines once the image is bumped.
+CVE-2026-113425 exp:2027-01-15
+CVE-2026-121810 exp:2027-01-15
+CVE-2026-123007 exp:2027-01-15
+CVE-2026-123633 exp:2027-01-15
+CVE-2026-118899 exp:2027-01-15
+CVE-2026-123634 exp:2027-01-15
