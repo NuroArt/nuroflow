@@ -41,9 +41,12 @@ LABEL org.opencontainers.image.title="nuroflow-backend" \
       org.opencontainers.image.source="https://github.com/Nuroart/nuroflow" \
       org.opencontainers.image.licenses="MIT"
 
+# Apply Debian security updates on top of the base image: python:*-slim is only
+# rebuilt periodically, so fixed CVEs (e.g. openssl, zstd) can lag behind for weeks.
 # tini as PID 1: forwards SIGTERM so Celery and the scheduler shut down gracefully,
 # and reaps zombie processes (Celery prefork children).
 RUN apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
  && apt-get install -y --no-install-recommends tini \
  && rm -rf /var/lib/apt/lists/* \
  && groupadd --system --gid 10001 nuroflow \
