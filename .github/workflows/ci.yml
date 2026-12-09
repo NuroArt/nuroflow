@@ -132,6 +132,11 @@ jobs:
           context: backend
           load: true
           tags: nuroflow-backend:ci
+          # Always pull the newest base and rebuild the (cheap) runtime stage, whose
+          # apt/apk upgrade layer would otherwise be served from cache and keep
+          # shipping OS packages with already-fixed CVEs. Dependency stages stay cached.
+          pull: true
+          no-cache-filters: runtime
           cache-from: type=gha,scope=backend
           cache-to: type=gha,mode=max,scope=backend
       - name: Build web
@@ -140,6 +145,11 @@ jobs:
           context: frontend
           load: true
           tags: nuroflow-web:ci
+          # Always pull the newest base and rebuild the (cheap) runtime stage, whose
+          # apt/apk upgrade layer would otherwise be served from cache and keep
+          # shipping OS packages with already-fixed CVEs. Dependency stages stay cached.
+          pull: true
+          no-cache-filters: runtime
           cache-from: type=gha,scope=web
           cache-to: type=gha,mode=max,scope=web
       - name: CVE scan backend (fail on fixable HIGH/CRITICAL)
