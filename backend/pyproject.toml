@@ -36,7 +36,7 @@ dependencies = [
     "httpx>=0.27,<1",
     "pyyaml>=6.0,<7",
     # Phase 4: scheduler, webhooks (secret encryption)
-    "cryptography>=50.0.2,<51",
+    "cryptography>=50.0.2,<52",
     "prometheus-client>=0.21,<1",
 ]
 
